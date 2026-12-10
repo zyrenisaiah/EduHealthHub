@@ -910,3 +910,7 @@ html.has-lnav .login{padding-top:98px}html.has-lnav .stage{min-height:100vh}
 }
 @media (prefers-reduced-motion:reduce){.lnav,.lnav-links,.lnav-login,.lnav-links a::after{transition:none}}
 @media print{.lnav{display:none}}
+.lgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}
+.lct{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.lct h3{margin:6px 0 0}.lct p{margin:0}
+.lct-a{font-weight:600;color:var(--accent);text-decoration:none;word-break:break-all;padding:2px 0;border-bottom:1px solid transparent;transition:border-color .2s}.lct-a:hover,.lct-a:focus-visible{border-color:currentColor}
+@media (max-width:640px){.lgrid.two{grid-template-columns:1fr}}

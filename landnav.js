@@ -13,7 +13,7 @@
   var L=document.getElementById('landing');if(!L)return null;var secs=L.querySelectorAll('.lsec');
   function byText(t){for(var i=0;i<secs.length;i++){var e=secs[i].querySelector('.eyebrow');if(e&&e.textContent.trim().toLowerCase()===t)return secs[i]}return null}
   if(k==='about')return secs[0];if(k==='features')return byText('what it does');if(k==='services')return byText('who uses it')||byText('how it works');
-  if(k==='contact')return L.querySelector('.lcta');return null}
+  if(k==='contact')return L.querySelector('.lcontact')||L.querySelector('.lcta');return null}
  function go(k){
   var m=document.getElementById('lnav');m.classList.remove('open');m.querySelector('.lnav-burger').setAttribute('aria-expanded','false');
   if(k==='home'){window.scrollTo({top:0,behavior:'smooth'});return}
@@ -23,6 +23,7 @@
   if(k==='menu'){var o=h.classList.toggle('open');a.setAttribute('aria-expanded',o);return}go(k)});
  function spy(){h.classList.toggle('solid',scrollY>20);var y=scrollY+120,best='home';
   ['about','features','services','contact'].forEach(function(k){var t=target(k);if(t&&t.getBoundingClientRect().top+scrollY<=y)best=k});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-6&&target('contact'))best='contact';
   var L=document.getElementById('landing');if(L&&L.getBoundingClientRect().top+scrollY>y)best='home';
   if(best!==cur){cur=best;h.querySelectorAll('.lnav-links a').forEach(function(a){if(a.dataset.ln===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}}
  addEventListener('scroll',spy,{passive:true});spy();
