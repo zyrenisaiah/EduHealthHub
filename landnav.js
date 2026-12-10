@@ -3,7 +3,7 @@
  if(document.body.dataset.page!=='home')return;
  var items=[['home','Home'],['services','Services'],['features','Features'],['about','About'],['contact','Contact']],cur='home';
  var h=document.createElement('header');h.className='lnav';h.id='lnav';
- h.innerHTML='<a class="lnav-brand" href="#" data-ln="home" aria-label="EduHealthHub, back to the top"><img src="assets/logo-emblem-light.webp" width="56" height="50" alt=""><span>Edu<b>Health</b>Hub</span></a>'
+ h.innerHTML='<a class="lnav-brand" href="#" data-ln="home" aria-label="EduHealthHub, back to the top"><img class="ln-dk" src="assets/logo-emblem-light.webp" width="56" height="50" alt=""><img class="ln-lt" src="assets/logo-emblem-dark.webp" width="56" height="50" alt=""><span>Edu<b>Health</b>Hub</span></a>'
   +'<nav class="lnav-links" id="lnavlinks" aria-label="Sections">'+items.map(function(i){return '<a href="#'+i[0]+'" data-ln="'+i[0]+'"'+(i[0]==='home'?' aria-current="true"':'')+'>'+i[1]+'</a>'}).join('')+'</nav>'
   +'<button type="button" class="lnav-login" data-ln="login">Login <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'
   +'<button type="button" class="lnav-burger" aria-label="Menu" aria-expanded="false" data-ln="menu"><i></i><i></i><i></i></button>';
