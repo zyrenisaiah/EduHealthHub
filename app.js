@@ -568,6 +568,7 @@ function skelShell(){
  <div class="grid2"><section class="panel"><div class="sk sk-t" style="width:50%"></div>${'<div class="sk sk-row"></div>'.repeat(4)}</section><section class="panel"><div class="sk sk-t" style="width:50%"></div>${'<div class="sk sk-row"></div>'.repeat(4)}</section></div></main></div></div>`}
 /* every password box gets a Show / Hide button */
 function pwDecorate(){document.querySelectorAll('input[type=password]').forEach(i=>{if(i.parentNode.classList.contains('pwwrap'))return;const w=document.createElement('div');w.className='pwwrap';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='btn sm';b.dataset.act='showpw';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Show password');b.textContent='Show';w.appendChild(b)})}
+let _pgKey=null;
 function render(){
  if(S.user&&(PAGE==='home'||PAGE!==S.user.role)){location.replace(ROLE_PAGE[S.user.role]);return}
  if(!S.user&&PAGE!=='home'){$('#root').innerHTML=skelShell();return}
@@ -578,7 +579,9 @@ function render(){
  otpSync();
  landAfter(); if(window.seal3dInit)seal3dInit();
  if(!S.user)loginFX();
- if(typeof afterRender==='function')afterRender() }
+ if(typeof afterRender==='function')afterRender();
+ pageIn() }
+function pageIn(){const k=S.user?(S.view+'|'+S.tab+'|'+(S.sid||'')):'login|'+((S.login&&S.login.panel)||'');if(k===_pgKey)return;const first=_pgKey===null;_pgKey=k;if(first||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;const m=document.querySelector('.layout > main, .layout > section, .login');if(!m)return;m.classList.remove('pgin');void m.offsetWidth;m.classList.add('pgin');setTimeout(()=>m.classList.remove('pgin'),700)}
 const goOpen=(id,tab)=>{logView(id);S.back=S.view;S.view='student';S.sid=id;S.tab=tab||'profile';S.tooth=null;S.undo=[];S.brush=null;render();window.scrollTo(0,0)};
 const TSZ=[1,1.12,1.25];
 function tszApply(){let i=0;try{i=+localStorage.getItem('ehh_tsz')||0}catch(e){}document.documentElement.style.zoom=TSZ[i]||1}
