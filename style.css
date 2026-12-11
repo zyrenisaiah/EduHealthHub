@@ -936,3 +936,34 @@ html:not([data-theme=dark]) .lnav-burger{border-color:rgba(46,139,87,.45)}html:n
 [data-theme=dark] .x2{--cx:#4fd8ff}[data-theme=dark] .x3{--cx:#ff7ab8}[data-theme=dark] .x4{--cx:#ffc46b}
 [data-theme=dark] .x5{--cx:#b69cff}[data-theme=dark] .x6{--cx:#ffffff;opacity:.55}[data-theme=dark] .x7{--cx:#6bf0d0}
 [data-theme=dark] .appbg .fx{opacity:.35}
+
+/* ===== Phones: compact header, real bottom tab bar ===== */
+@media (max-width:860px){
+ /* header: one slim row for brand + user, quick links in a single swipeable row, not sticky */
+ .shell .topbar{position:static;gap:8px 10px;padding-block:10px;margin-inline:-16px}
+ .topbar .name{font-size:17px;min-width:0}
+ .topbar .name .logo-chip img{height:28px;width:auto}
+ .toplinks{order:5;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+ .toplinks::-webkit-scrollbar{display:none}
+ .toplinks .btn,.toplinks .tl{flex:0 0 auto;min-height:38px;padding:6px 14px;font-size:14px;white-space:nowrap}
+ /* navigation: fixed bottom tab bar (the sticky/rail rules above must not win on phones) */
+ html .layout>nav.nav,html[data-nav] .layout>nav.nav{position:fixed;left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-width:none;
+  flex-direction:row;align-items:stretch;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto;scrollbar-width:none;
+  border-radius:18px 18px 0 0;z-index:40;background:var(--glass,var(--nu-bg));backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-top:1px solid var(--glass-line,var(--line))}
+ .nav::-webkit-scrollbar{display:none}
+ .nav::before{display:none}
+ .nav button{flex:0 0 auto;min-width:66px;flex-direction:column!important;gap:3px!important;justify-content:center;align-items:center;padding:7px 8px!important;font-size:11px;text-align:center;border-radius:12px}
+ .nav button .nl{max-width:none!important;opacity:1!important;display:block!important;font-size:11px;overflow:visible}
+ .nav button .badge{position:absolute;top:2px;right:8px;margin:0}
+ .nav button[aria-current="page"]{background:var(--accent-soft,rgba(46,139,87,.14))!important;color:var(--accent)}
+ .navmode{display:none!important}
+ main{min-width:0}
+ .tbacts{order:6;width:100%;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ .tbacts::-webkit-scrollbar{display:none}.tbacts>*{flex:0 0 auto}.tbacts .btn{min-height:38px;padding:6px 14px;font-size:14px}
+ .topbar .spacer{display:none}
+ .appfoot{padding-bottom:96px}
+}
+
+.tbacts{display:contents}
+@media (max-width:860px){.tbacts{display:flex}}
+@media (max-width:860px){body:has(.layout) .thbtn{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;width:40px;height:40px}}
