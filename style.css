@@ -1171,3 +1171,15 @@ h1,h2,.h1{letter-spacing:-.02em}
 :root:not([data-theme=dark]) .stage .lhead .lock,:root:not([data-theme=dark]) .stage .lhead .role-ic{box-shadow:0 6px 18px rgba(24,60,48,.12)}
 :root:not([data-theme=dark]) .nu-plus{box-shadow:0 4px 14px rgba(24,60,48,.12);background:#fff}
 tr.grp td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+
+/* ===== Glass + lime accents (inspired by the sales-dashboard references) ===== */
+:root:not([data-theme=dark]) body{background:radial-gradient(900px 520px at 92% -6%,rgba(176,226,60,.20),transparent 60%),radial-gradient(800px 600px at -8% 30%,rgba(120,190,150,.16),transparent 60%),linear-gradient(180deg,#eef2ee,#e6ece8) fixed}
+:root:not([data-theme=dark]) .panel,:root:not([data-theme=dark]) .tile,:root:not([data-theme=dark]) .mq-card.plain{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 44px rgba(24,60,48,.09),0 1px 2px rgba(24,60,48,.05)}
+.mq-card{border-radius:30px;box-shadow:0 22px 50px rgba(34,120,40,.25)}
+.mq-card.g1{background:radial-gradient(120% 90% at 100% 100%,#d4e82a 0%,transparent 60%),linear-gradient(155deg,#12a21b 0%,#4cbf22 52%,#a8dc26 100%)}
+.mq-card.g2{background:radial-gradient(120% 90% at 100% 100%,#c9e43a 0%,transparent 62%),linear-gradient(155deg,#0c7f5a 0%,#2fae4b 55%,#92d433 100%)}
+.mq-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 38%);pointer-events:none}
+[data-theme=dark] .panel,[data-theme=dark] .tile{border:1px solid rgba(255,255,255,.06)}
+/* round black action buttons, like the edit button in the references */
+.btn.primary,.btn.dark{background:#10170f;color:#fff;border-color:#10170f}
+.btn.primary:hover{background:#1d2a1b}
