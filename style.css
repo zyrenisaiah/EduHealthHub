@@ -1190,9 +1190,11 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
  .stage .login{height:100vh;height:100svh;min-height:540px;box-sizing:border-box;align-items:center;padding-block:calc(66px + 1.5vh) 1.5vh;gap:clamp(24px,5vw,80px);max-width:1180px}
  .stage .login .intro{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(6px,1.5vh,16px);min-width:0}
  .stage .login .intro>*{margin:0}
- .stage .seal-wrap,.stage .s3scene,.stage .seal{width:auto}
- .stage .seal-wrap,.stage .s3scene.s3off{height:auto;margin:0}
- .stage .s3scene.s3off .seal,.stage .seal-wrap .seal{width:clamp(110px,25vh,240px)!important;height:clamp(110px,25vh,240px)!important;margin:0;object-fit:cover}
+ .stage .seal-wrap{height:auto;margin:0;width:auto}
+ .stage .s3scene.s3off{height:auto;margin:0;width:auto}
+ .stage .s3scene:not(.s3off){width:clamp(230px,48vh,500px);margin:0}
+ .stage .s3scene:not(.s3off) .seal{width:calc(var(--u,1)*360px)!important;height:auto!important}
+ .stage .s3scene.s3off .seal{width:clamp(110px,25vh,240px)!important;height:clamp(110px,25vh,240px)!important;margin:0;object-fit:cover}
  .stage .login .tag{font-size:clamp(15px,2.2vh,20px)}
  .stage .login p.lead{font-size:clamp(13px,1.9vh,16px)}
  .stage .role-strip{gap:clamp(8px,1.2vw,14px)}
