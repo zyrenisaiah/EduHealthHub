@@ -1140,3 +1140,34 @@ html:not([data-theme=dark]) .lnav-burger{border-color:rgba(46,139,87,.45)}html:n
 @media (max-width:860px){button[data-act=showpw]{min-height:44px!important;min-width:56px}}
 @media (max-width:430px){.topbar .name{font-size:16px!important;gap:6px}.topbar .name .logo-chip img{height:28px}.shell .topbar{gap:10px 6px}}
 @media (max-width:430px){.topbar .name{font-size:15px!important;letter-spacing:-.02em;gap:5px}.topbar .name .logo-chip img{height:26px}.tbacts{gap:4px!important}.shell .topbar{gap:10px 4px;padding-inline:0}.tbacts .btn,.topbar .role-ic{width:40px;min-width:40px;height:40px;min-height:40px;flex-basis:40px}}
+
+/* ===== Clean look: white cards, soft shadows, pill controls, no visible scrollbars ===== */
+html{scrollbar-width:none;-ms-overflow-style:none}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{width:0;height:0;display:none}
+:root:not([data-theme=dark]){--nu-bg:#fff;--nu-hi:#fff;--nu-lo:#dfe7e1;
+ --nu-raise:0 10px 30px rgba(24,60,48,.08),0 1px 3px rgba(24,60,48,.05);
+ --nu-raise-s:0 4px 14px rgba(24,60,48,.07),0 1px 2px rgba(24,60,48,.05);
+ --nu-sink:inset 0 0 0 1px #dbe5de}
+[data-theme=dark]{--nu-raise:0 10px 30px rgba(0,0,0,.35);--nu-raise-s:0 4px 14px rgba(0,0,0,.3);--nu-sink:inset 0 0 0 1px rgba(255,255,255,.08)}
+.panel,.tile,.login-card,.card,.stage .login-card{border-radius:26px}
+.panel,.tile{border:0;box-shadow:var(--nu-raise)}
+.btn,.chip,.lp-link,.tabs button,.seg button{border-radius:999px}
+.btn:not(.primary):not(.danger){background:var(--nu-bg);border:1px solid var(--line);box-shadow:none}
+.btn:not(.primary):hover{box-shadow:var(--nu-raise-s)}
+.inp,select.inp,textarea.inp,input.inp{border-radius:14px;background:var(--nu-bg);border:1px solid var(--line-strong);box-shadow:none;min-height:42px}
+.inp:focus,.inp:focus-visible{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);outline:0}
+.shell .topbar{box-shadow:var(--nu-raise-s)}
+.login-card{box-shadow:var(--nu-raise)}
+h1,h2,.h1{letter-spacing:-.02em}
+/* clean login card (light theme) */
+:root:not([data-theme=dark]) .stage .login-card{--nu-bg:#fff;--nu-lo:#dfe7e1;--nu-hi:#fff;border-radius:30px;box-shadow:0 24px 60px rgba(24,60,48,.12),0 2px 6px rgba(24,60,48,.06)}
+:root:not([data-theme=dark]) .stage .login-card:focus-within{box-shadow:0 24px 60px rgba(24,60,48,.14),0 2px 6px rgba(24,60,48,.06)}
+:root:not([data-theme=dark]) .stage .login-card .inp{background:#f5f8f6;border:1px solid #dbe5de;box-shadow:none;border-radius:16px}
+:root:not([data-theme=dark]) .stage .login-card .inp:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+:root:not([data-theme=dark]) .stage .login-card .btn{border:1px solid #dbe5de;box-shadow:none;border-radius:999px;background:#fff}
+:root:not([data-theme=dark]) .stage .login-card .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 32%,transparent)}
+:root:not([data-theme=dark]) .stage .login-card .btn:hover{box-shadow:0 4px 14px rgba(24,60,48,.1)}
+:root:not([data-theme=dark]) .stage .lhead .lock,:root:not([data-theme=dark]) .stage .lhead .role-ic{box-shadow:0 6px 18px rgba(24,60,48,.12)}
+:root:not([data-theme=dark]) .nu-plus{box-shadow:0 4px 14px rgba(24,60,48,.12);background:#fff}
+tr.grp td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
