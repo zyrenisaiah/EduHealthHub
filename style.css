@@ -1184,3 +1184,36 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 .btn.primary,.btn.dark{background:#10170f;color:#fff;border-color:#10170f}
 .btn.primary:hover{background:#1d2a1b}
 @media (max-width:860px){.shell .topbar{box-shadow:none!important;background:transparent!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* ===== Landing + login: the first screen always fits the window (desktop) ===== */
+@media (min-width:861px){
+ .stage .login{height:100vh;height:100svh;min-height:540px;box-sizing:border-box;align-items:center;padding-block:calc(66px + 1.5vh) 1.5vh;gap:clamp(24px,5vw,80px);max-width:1180px}
+ .stage .login .intro{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(6px,1.5vh,16px);min-width:0}
+ .stage .login .intro>*{margin:0}
+ .stage .seal-wrap,.stage .s3scene,.stage .seal{width:auto}
+ .stage .seal-wrap,.stage .s3scene.s3off{height:auto;margin:0}
+ .stage .s3scene.s3off .seal,.stage .seal-wrap .seal{width:clamp(110px,25vh,240px)!important;height:clamp(110px,25vh,240px)!important;margin:0;object-fit:cover}
+ .stage .login .tag{font-size:clamp(15px,2.2vh,20px)}
+ .stage .login p.lead{font-size:clamp(13px,1.9vh,16px)}
+ .stage .role-strip{gap:clamp(8px,1.2vw,14px)}
+ .stage .role-strip a>div{padding:clamp(6px,1.2vh,12px) clamp(8px,1vw,14px);height:auto}
+ .stage .role-strip .role-ic{width:clamp(34px,6.2vh,54px);height:clamp(34px,6.2vh,54px)}
+ .stage .role-strip a{height:auto}
+ .stage .scrollcue{padding:2px 0}
+ /* login card */
+ .stage .login-card{padding:clamp(16px,3.2vh,34px) clamp(20px,2.4vw,34px);gap:clamp(7px,1.5vh,18px);max-height:calc(100svh - 66px - 3vh);align-self:center;border-radius:clamp(22px,3.6vh,30px)}
+ .stage .lhead{gap:clamp(4px,.8vh,10px)}
+ .stage .lhead .lock,.stage .lhead .role-ic{width:clamp(38px,7.2vh,64px);height:clamp(38px,7.2vh,64px)}
+ .stage .lhead .role-ic{padding:clamp(7px,1.3vh,12px)}
+ .stage .lhead h2{font-size:clamp(21px,3.5vh,28px)}
+ .stage .login-card .field{gap:4px}
+ .stage .login-card .inp{min-height:clamp(38px,5.6vh,48px)}
+ .stage .login-card .btn.primary{min-height:clamp(40px,6vh,50px)}
+ .stage .login-card .pwwrap .btn{min-height:clamp(32px,4.6vh,40px)}
+ .stage .login-card .field .small.muted{font-size:clamp(11px,1.5vh,12.5px);line-height:1.35}
+ .stage .nu-plus{width:clamp(32px,5vh,42px);height:clamp(32px,5vh,42px)}
+}
+@media (min-width:861px) and (max-height:700px){
+ .stage .login-card .field .small.muted,.stage .lhead .small{display:none}
+ .stage .lp-links,.stage .scrollcue{display:none}
+}
