@@ -1093,3 +1093,50 @@ html:not([data-theme=dark]) .lnav-burger{border-color:rgba(46,139,87,.45)}html:n
  .tbacts .tszbtn{display:flex;align-items:baseline;justify-content:center;gap:0;line-height:36px;white-space:nowrap}
  .topbar .role-ic{width:36px;height:36px;flex:0 0 36px}
 }
+
+/* ===== Phones 360-430px: top bar fix, no input zoom, 44px tap targets, safe stacking ===== */
+@media (max-width:860px){
+ html,body{max-width:100%;overflow-x:hidden}
+ img,svg,video,canvas{max-width:100%}
+ /* top bar: the logo must never be squeezed by the title next to it */
+ .topbar .name{gap:8px}
+ .topbar .name .logo-chip{flex:0 0 auto;display:inline-flex}
+ .topbar .name .logo-chip img{height:30px;width:auto;max-width:none;flex:0 0 auto}
+ .topbar .name{overflow:hidden;text-overflow:ellipsis}
+ .tbacts .btn,.topbar .role-ic{width:42px;min-width:42px;height:42px;min-height:42px;flex:0 0 42px}
+ .tbacts{gap:6px}
+ .topbar .name{min-height:44px}
+ /* 16px text in form fields stops iOS from zooming the page on focus */
+ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}
+ input,select,textarea,.btn,button{touch-action:manipulation}
+ /* easy tapping: 44px minimum on buttons and links */
+ .btn,.btn.sm,.toplinks .btn,.toplinks .tl,.lp-link,.chip,.scrollcue,.lnav-login,.lnav-burger,.flinks button,.lct-a,.tabs button,.seg button{min-height:44px}
+ .lp-link{padding:10px 16px;display:inline-flex;align-items:center}
+ .scrollcue{padding:12px 8px}
+ .lct-a{display:inline-flex;align-items:center;min-height:44px}
+ .flinks button{padding:12px 6px;min-width:44px}
+ .appfoot{display:flex;flex-direction:column;gap:6px;text-align:center}
+ .thbtn,body:has(.layout) .thbtn{width:44px!important;height:44px!important}
+ td .btn.sm,th .btn.sm{min-width:44px;min-height:44px}
+ /* stack side-by-side cards, panels and form rows */
+ .grid,.cols,.two,.three,.lgrid,.lgrid.two,.row2,.form-row,.split,.kpis.two,.fgrid{grid-template-columns:1fr!important}
+ .row,.hrow,.form-row,.split{flex-wrap:wrap}
+ .panel>.row>*,.card>.row>*{min-width:0}
+ main :where(.panel,.card){min-width:0;max-width:100%}
+ pre,code{white-space:pre-wrap;word-break:break-word}
+ .dialog,.modal,[role=dialog]{max-width:calc(100vw - 24px)}
+}
+@media (max-width:380px){
+ .topbar .name{font-size:16px}
+ .tbacts .btn,.topbar .role-ic{width:40px;min-width:40px;height:40px;flex-basis:40px}
+ .tbacts{gap:4px}
+}
+@media (max-width:860px){
+ .tbacts .btn{min-height:42px;height:42px;border-radius:50%}
+ .lnav-brand{min-height:44px}
+ .btn.sm[data-act=pw],.pwwrap .btn,.field .btn.sm{min-height:44px;min-width:56px}
+}
+@media (max-width:380px){.tbacts .btn{min-height:40px;height:40px}}
+@media (max-width:860px){button[data-act=showpw]{min-height:44px!important;min-width:56px}}
+@media (max-width:430px){.topbar .name{font-size:16px!important;gap:6px}.topbar .name .logo-chip img{height:28px}.shell .topbar{gap:10px 6px}}
+@media (max-width:430px){.topbar .name{font-size:15px!important;letter-spacing:-.02em;gap:5px}.topbar .name .logo-chip img{height:26px}.tbacts{gap:4px!important}.shell .topbar{gap:10px 4px;padding-inline:0}.tbacts .btn,.topbar .role-ic{width:40px;min-width:40px;height:40px;min-height:40px;flex-basis:40px}}
