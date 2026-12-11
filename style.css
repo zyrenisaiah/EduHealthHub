@@ -1183,3 +1183,4 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 /* round black action buttons, like the edit button in the references */
 .btn.primary,.btn.dark{background:#10170f;color:#fff;border-color:#10170f}
 .btn.primary:hover{background:#1d2a1b}
+@media (max-width:860px){.shell .topbar{box-shadow:none!important;background:transparent!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
