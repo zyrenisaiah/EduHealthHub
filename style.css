@@ -990,3 +990,12 @@ html:not([data-theme=dark]) .lnav-burger{border-color:rgba(46,139,87,.45)}html:n
  .toplinks .btn,.toplinks .tl,.tbacts .btn{border-radius:999px;min-height:36px;font-size:13px;padding:6px 14px}
  main h1,main .h1{font-size:30px;letter-spacing:-.02em}
 }
+
+/* Phones: tighter, centered start page so roles + login show sooner */
+@media (max-width:860px){
+ .seal-wrap{padding-top:8px;padding-bottom:0}
+ .seal-wrap .seal,.seal{width:min(56vw,220px)!important}
+ .stage .login>div:first-child{text-align:center}
+ .stage .role-strip{justify-content:center}
+ .stage .login-card{margin-inline:auto}
+}
