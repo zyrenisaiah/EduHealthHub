@@ -1059,3 +1059,37 @@ html:not([data-theme=dark]) .lnav-burger{border-color:rgba(46,139,87,.45)}html:n
  html[data-nav=dock] .nav::before{border-radius:999px!important}
  html[data-nav=dock] .shell .topbar{top:16px}
 }
+
+/* ===== Phones: clean health-app look (slim header, soft white cards, labelled active tab) ===== */
+@media (max-width:860px){
+ /* header: logo left, small round buttons + avatar right, quick links as chips underneath */
+ .shell .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;margin-inline:0;padding:14px 4px 2px}
+ .topbar .name{order:1;flex:1 1 auto;font-size:19px;letter-spacing:-.01em}
+ .topbar .tbacts{order:2;width:auto!important;overflow:visible;padding:0;gap:6px}
+ .topbar .role-ic{order:3;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--surface),0 4px 12px rgba(20,60,50,.18)}
+ .topbar .who,.topbar #syncstat{display:none!important}
+ .topbar .toplinks{order:5;width:100%;gap:8px;padding:2px 0 4px}
+ .tbacts .btn{width:38px;min-width:38px;height:38px;min-height:38px;padding:0!important;border-radius:50%;display:grid;place-items:center;font-size:0;box-shadow:0 4px 12px rgba(20,60,50,.10);border:1px solid var(--line);background:var(--surface)}
+ .tbacts .tszbtn{font-size:14px;font-weight:700}.tbacts .tszbtn small{font-size:10px}
+ .tbacts .helpbtn::before{content:"?";font-size:17px;font-weight:700;color:var(--ink)}
+ .tbacts [data-act=logout]::before{content:"";width:18px;height:18px;background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat}
+ .toplinks .btn,.toplinks .tl{background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 12px rgba(20,60,50,.06);border-radius:999px;font-weight:600;color:var(--ink)}
+ /* bottom bar: icons, with the open page showing its name in a green pill */
+ html .layout>nav.nav,html[data-nav] .layout>nav.nav{padding:7px;gap:2px;border-radius:32px;background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 16px 38px rgba(20,60,50,.20),0 2px 6px rgba(20,60,50,.08)}
+ .nav button{min-width:48px;width:48px;height:48px;border-radius:999px;color:var(--muted)}
+ .nav button[aria-current="page"]{width:auto;min-width:48px;padding:0 16px 0 14px!important;flex-direction:row!important;gap:8px!important;background:var(--accent)!important;color:#fff!important;box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 45%,transparent)!important}
+ .nav button[aria-current="page"] .nl{position:static;width:auto;height:auto;clip:auto;overflow:visible;font-size:13px;font-weight:700;white-space:nowrap;color:#fff}
+ /* cards: white, big radius, soft shadow, no hard outlines */
+ .panel,.card,.m-card,.mq,.stat,.kpi{background:var(--surface);border:1px solid rgba(20,60,50,.05);box-shadow:0 10px 28px rgba(20,60,50,.07)}
+ main .eyebrow{letter-spacing:.08em}
+ main h1,main .h1{font-size:28px;line-height:1.15}
+ .btn.primary,button.primary{min-height:48px;border-radius:999px;font-weight:700;box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 35%,transparent)}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{min-height:48px;border-radius:16px}
+}
+[data-theme=dark] .tbacts .btn,[data-theme=dark] .toplinks .btn{box-shadow:none}
+@media (max-width:860px){
+ .topbar .name{flex:1 1 0;min-width:0;white-space:nowrap;font-size:18px}
+ .tbacts .btn{width:36px;min-width:36px;height:36px;min-height:36px}
+ .tbacts .tszbtn{display:flex;align-items:baseline;justify-content:center;gap:0;line-height:36px;white-space:nowrap}
+ .topbar .role-ic{width:36px;height:36px;flex:0 0 36px}
+}
