@@ -1387,3 +1387,9 @@ html[data-theme=dark]{background:#09090a}
 .ntpanel .trow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .ntpanel .nthead{padding:12px 14px}
 .ntpanel .nthead .btn{min-height:32px;padding:5px 12px!important}
+
+/* Dot-matrix numbers: scale with the card/screen instead of a fixed pixel size */
+.mq-dots{display:block;width:auto;max-width:100%;height:clamp(20px,2.4vw,34px)}
+.mq-card .mq-dots{height:clamp(34px,4.6vw,66px)}
+.mq-ringbox .mq-dots{height:clamp(18px,2vw,28px)}
+@media (max-width:700px){.mq-dots{height:clamp(20px,6vw,30px)}.mq-card .mq-dots{height:clamp(34px,11vw,56px)}}
