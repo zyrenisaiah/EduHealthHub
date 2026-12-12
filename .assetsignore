@@ -9,3 +9,5 @@ package-lock.json
 README.md
 PRIVACY-PACK.md
 .gitignore
+.specify
+.claude
