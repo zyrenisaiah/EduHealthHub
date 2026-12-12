@@ -1219,3 +1219,47 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
  .stage .login-card .field .small.muted,.stage .lhead .small{display:none}
  .stage .lp-links,.stage .scrollcue{display:none}
 }
+
+/* ===== Landing: glass (transparent) cards, EduHealthHub logo + motion graphics in the background ===== */
+.stage .login{height:auto;min-height:100vh;min-height:100svh}
+.stage .login-card{max-height:none}
+:root:not([data-theme=dark]) .stage .login-card{background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.75);box-shadow:0 30px 70px rgba(24,60,48,.14),inset 0 1px 0 rgba(255,255,255,.8)}
+:root:not([data-theme=dark]) .stage .login-card .inp{background:rgba(255,255,255,.62)}
+[data-theme=dark] .stage .login-card{background:rgba(18,30,26,.45);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.1)}
+.stage .role-strip a>div{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* background motion */
+.stage .bg .mglogo{position:absolute;left:50%;top:calc(50vh + 30px);top:calc(50svh + 30px);width:min(46vw,560px);height:auto;transform:translate(-50%,-50%);opacity:.12;filter:saturate(1.1);animation:mgfloat 14s ease-in-out infinite;pointer-events:none;user-select:none}
+.stage .bg .ring{position:absolute;left:50%;top:calc(50vh + 30px);top:calc(50svh + 30px);border:1.5px solid rgba(46,139,87,.22);border-radius:50%;transform:translate(-50%,-50%);animation:mgpulse 9s ease-out infinite}
+.stage .bg .ring.r1{width:38vmin;height:38vmin}
+.stage .bg .ring.r2{width:38vmin;height:38vmin;animation-delay:3s}
+.stage .bg .ring.r3{width:38vmin;height:38vmin;animation-delay:6s}
+.stage .bg .dot{position:absolute;top:100vh;top:100svh;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#9be37a,#2e8b57);opacity:0;animation:mgrise linear infinite}
+.stage .bg .dot.d1{left:6%;animation-duration:17s;animation-delay:0s}.stage .bg .dot.d2{left:14%;width:5px;height:5px;animation-duration:21s;animation-delay:3s}
+.stage .bg .dot.d3{left:23%;animation-duration:15s;animation-delay:7s}.stage .bg .dot.d4{left:31%;width:9px;height:9px;animation-duration:24s;animation-delay:1s}
+.stage .bg .dot.d5{left:42%;width:5px;height:5px;animation-duration:19s;animation-delay:5s}.stage .bg .dot.d6{left:51%;animation-duration:22s;animation-delay:9s}
+.stage .bg .dot.d7{left:60%;width:8px;height:8px;animation-duration:16s;animation-delay:2s}.stage .bg .dot.d8{left:68%;animation-duration:20s;animation-delay:6s}
+.stage .bg .dot.d9{left:77%;width:5px;height:5px;animation-duration:25s;animation-delay:4s}.stage .bg .dot.d10{left:85%;animation-duration:18s;animation-delay:8s}
+.stage .bg .dot.d11{left:92%;width:9px;height:9px;animation-duration:23s;animation-delay:0s}.stage .bg .dot.d12{left:97%;width:5px;height:5px;animation-duration:14s;animation-delay:10s}
+.stage .bg .ecg path{stroke-dasharray:1400;animation:mgecg 7s linear infinite}
+@keyframes mgfloat{0%,100%{transform:translate(-50%,-52%) scale(1)}50%{transform:translate(-50%,-48%) scale(1.04)}}
+@keyframes mgpulse{0%{transform:translate(-50%,-50%) scale(.6);opacity:.55}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
+@keyframes mgrise{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}90%{opacity:.5}100%{transform:translate(30px,-100vh);opacity:0}}
+@keyframes mgecg{0%{stroke-dashoffset:1400}100%{stroke-dashoffset:-1400}}
+@media (prefers-reduced-motion:reduce){.stage .bg .ring,.stage .bg .dot{display:none!important}.stage .bg .mglogo{animation:none!important}}
+@media (max-width:860px){.stage .bg .mglogo{width:78vw;top:34svh;opacity:.10}.stage .bg .ring{display:none}.stage .bg .dot:nth-child(n+14){display:none}}
+/* sign-up: two columns on wide screens so the form is short and tidy */
+@media (min-width:1100px){
+ #signupform{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-content:start}
+ #signupform>*{grid-column:span 1;min-width:0}
+ #signupform>div:first-child,#signupform>.field:nth-child(2),#signupform>#su-err,#signupform>.btn.primary,#signupform>.trow{grid-column:1/-1}
+}
+.stage .bg .mglogo{width:min(30vmin,340px);opacity:.17;mix-blend-mode:multiply}
+[data-theme=dark] .stage .bg .mglogo{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg);opacity:.12}
+@media (max-width:860px){.stage .bg .mglogo{width:60vw;opacity:.12}}
+/* sign-up: tidy aligned fields */
+#signupform .field{display:flex;flex-direction:column;align-self:start;gap:5px;margin:0 0 6px}
+#signupform .field .inp{height:46px;min-height:46px;flex:none}
+#signupform select.inp{padding-block:0}
+#signupform .field .small.muted{font-size:11.5px;line-height:1.35}
+#signupform .pwwrap{display:flex;gap:8px;align-items:center}
+#signupform .pwwrap .inp{flex:1}

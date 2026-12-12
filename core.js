@@ -161,7 +161,7 @@ const ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="
 /* ---------- login ---------- */
 function loginView(){
  const L=S.login;
- return `<div class="stage"><div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>${[1,2,3,4,5,6,7].map(n=>`<i class="fx x${n}"></i>`).join('')}<svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 H300 l20 0 l15 -40 l25 80 l20 -70 l15 30 H620 l20 0 l15 -40 l25 80 l20 -70 l15 30 H940 l20 0 l15 -40 l25 80 l20 -70 l15 30 H1200"/></svg></div>
+ return `<div class="stage"><div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><img class="mglogo" src="assets/logo-full.webp" alt="">${[1,2,3,4,5,6,7].map(n=>`<i class="fx x${n}"></i>`).join('')}${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<i class="dot d${n}"></i>`).join('')}<svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 H300 l20 0 l15 -40 l25 80 l20 -70 l15 30 H620 l20 0 l15 -40 l25 80 l20 -70 l15 30 H940 l20 0 l15 -40 l25 80 l20 -70 l15 30 H1200"/></svg></div>
 <div class="login"><div class="intro">
   <h1 class="sr">EduHealthHub</h1>
   <div class="seal-wrap s3wrap"><div class="s3scene" id="s3scene"><img class="seal" src="${LOGO_SEAL_M}" width="220" height="220" decoding="async" fetchpriority="high" data-full="${LOGO_SEAL}" alt="Dasmariñas Integrated High School seal, with the EduHealthHub mark"></div></div>
