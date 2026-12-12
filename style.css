@@ -1362,3 +1362,20 @@ html[data-nav=rail] .nav .nl[data-sub]::after,html[data-nav=dock] .nav .nl[data-
 [data-theme=dark] .stage .bg::before{filter:grayscale(.9) brightness(.7) contrast(1.05)}
 [data-theme=dark] .stage .login .intro .lead,[data-theme=dark] .stage .login .intro .eyebrow,[data-theme=dark] .stage .login .intro .scrollcue{color:#c9c9cd;text-shadow:none}
 [data-theme=dark] .stage .login .intro .tag{text-shadow:none}
+
+/* ===== Placement fixes: every top-bar icon perfectly centred in its circle ===== */
+html{background:var(--bg)}
+html[data-theme=dark]{background:#09090a}
+.tbacts{align-items:center;height:auto}
+.tbacts>*{flex:0 0 auto}
+.tbacts .btn,.tbacts .bellbtn{display:flex!important;align-items:center;justify-content:center;line-height:1!important;margin:0;padding:0!important;vertical-align:middle}
+.tbacts .tszbtn{gap:1px;font-size:16px;font-weight:700;align-items:baseline!important;padding-top:2px!important}
+.tbacts .tszbtn small{font-size:11px;line-height:1}
+.tbacts .helpbtn::before,.tbacts .logoutbtn::before{display:block;margin:0}
+.tbacts .helpbtn::before{line-height:1;font-size:18px;transform:translateY(0)}
+.tbacts .bellwrap{display:flex;align-items:center;height:40px}
+.shell .topbar{display:flex;align-items:center;gap:12px}
+.shell .topbar .crumbs{flex:1 1 auto;min-width:0}
+.shell .topbar .toplinks{display:flex;align-items:center;gap:8px;margin:0}
+.shell .topbar .toplinks .btn,.shell .topbar .toplinks .tl{height:36px;min-height:36px;display:inline-flex;align-items:center;padding:0 14px}
+.tbacts .tszbtn{align-items:center!important;padding-top:0!important;gap:0}.tbacts .tszbtn small{transform:translateY(1px)}
