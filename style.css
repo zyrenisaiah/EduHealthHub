@@ -1288,3 +1288,19 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
  #signupform>.btnrow,#signupform>.altrow{grid-column:1/-1}
  #signupform>.btnrow{margin-top:6px}
 }
+
+/* ===== Landing background: the school photo, behind frosted glass ===== */
+.stage .bg::before{content:"";position:fixed;inset:0;z-index:-1;background:url(assets/school-bg.webp) center/cover no-repeat;transform:scale(1.03)}
+.stage .bg::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(238,245,238,.78) 0%,rgba(238,245,238,.52) 45%,rgba(238,245,238,.30) 100%)}
+[data-theme=dark] .stage .bg::after{background:linear-gradient(90deg,rgba(8,16,13,.82) 0%,rgba(8,16,13,.6) 50%,rgba(8,16,13,.4) 100%)}
+.stage .bg{z-index:0}
+.stage .bg .blob{opacity:.25}
+.stage .bg .mglogo{opacity:.10}
+:root:not([data-theme=dark]) .stage .login-card{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 70px rgba(20,50,35,.22),inset 0 1px 0 rgba(255,255,255,.7)}
+:root:not([data-theme=dark]) .stage .login-card .inp{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9)}
+.stage .role-strip a>div{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.stage .lp-link{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.6)}
+.stage .bg::after{background:linear-gradient(90deg,rgba(238,245,238,.90) 0%,rgba(238,245,238,.74) 40%,rgba(238,245,238,.34) 100%)}
+.stage .lp-link.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stage .login .intro .lead,.stage .login .intro .eyebrow,.stage .login .intro .scrollcue{color:#2f4a3c;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.stage .login .intro .tag{text-shadow:0 1px 0 rgba(255,255,255,.7)}
