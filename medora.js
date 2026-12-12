@@ -2,9 +2,7 @@
    Read-only on the real data; the "Reviewed" marks and the drawer checklist are stored in this browser only. */
 (function(){
  const G={'0':'01110 10001 10011 10101 11001 10001 01110','1':'00100 01100 00100 00100 00100 00100 01110','2':'01110 10001 00001 00010 00100 01000 11111','3':'11110 00001 00001 01110 00001 00001 11110','4':'00010 00110 01010 10010 11111 00010 00010','5':'11111 10000 11110 00001 00001 10001 01110','6':'00110 01000 10000 11110 10001 10001 01110','7':'11111 00001 00010 00100 01000 01000 01000','8':'01110 10001 10001 01110 10001 10001 01110','9':'01110 10001 10001 01111 00001 00010 01100','/':'00001 00010 00010 00100 01000 01000 10000','%':'11001 11010 00010 00100 01000 01011 10011'};
- function dots(txt,d){d=d||5;txt=String(txt);const gap=d*1.1,pw=5*d+4*(gap-d)+d,w=txt.length*(pw+d*1.6);let c='',x=0,n=0;
-  for(const ch of txt){const g=(G[ch]||'').split(' ');g.forEach((row,r)=>{for(let k=0;k<5;k++)if(row[k]==='1'){c+=`<circle cx="${x+k*gap+d/2}" cy="${r*gap+d/2}" r="${d/2.1}" style="animation-delay:${(n++%40)*14}ms"/>`}});x+=pw+d*1.6}
-  const h=6*gap+d;return `<svg class="mq-dots" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(txt)}" fill="currentColor">${c}</svg>`}
+ function dots(txt,d){return `<span class="mq-num${d>=7?' big':d<4?' sm':''}">${esc(String(txt))}</span>`}
  const REV_K='ehh_reviewed';
  const rev={get(){try{return JSON.parse(localStorage.getItem(REV_K)||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem(REV_K,JSON.stringify(o))}catch(e){}}};
  let Q=[],qi=0;
