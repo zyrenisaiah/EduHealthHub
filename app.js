@@ -587,6 +587,7 @@ const TSZ=[1,1.12,1.25];
 function tszApply(){let i=0;try{i=+localStorage.getItem('ehh_tsz')||0}catch(e){}document.documentElement.style.zoom=TSZ[i]||1}
 tszApply();
 const ACT={
+ fs:()=>{const d=document,e=d.documentElement;try{if(d.fullscreenElement)d.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen()}catch(x){}},
  tsz:()=>{let i=0;try{i=+localStorage.getItem('ehh_tsz')||0}catch(e){}i=(i+1)%TSZ.length;try{localStorage.setItem('ehh_tsz',i)}catch(e){}tszApply();toast(['Normal text size','Larger text','Largest text'][i])},
  clearf:()=>{S.f={q:'',grade:'',strand:'',section:''};render()},
  lpscroll:()=>{const l=document.getElementById('landing');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})},lptop:()=>{window.scrollTo({top:0,behavior:'smooth'});const i=document.getElementById('lu');if(i)setTimeout(()=>i.focus({preventScroll:true}),400)},
@@ -840,7 +841,7 @@ function ntRing(){
 function ntPaint(){plBadge();const w=document.getElementById('bellwrap');if(!w)return;
  const it=S.nt.items,when=t=>{try{return new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
  const list=it.length?it.map(n=>`<div class="ntitem${n.read?'':' unread'}"><b>${esc(n.title)}</b><div class="small">${esc(n.body)}</div><div class="small muted">${esc(when(n.at))}</div><div class="trow">${n.kind==='link_google'&&!n.read?'<button type="button" class="btn sm primary" data-act="ntgo">Connect now</button>':''}${(n.kind==='announce'||n.kind==='schedule')?`<button type="button" class="btn sm primary" data-act="ntview" data-id="${n.id}" data-v="${n.kind==='announce'?'ann':'sched'}">View</button>`:''}${n.read?'':`<button type="button" class="btn sm" data-act="ntread" data-id="${n.id}">Mark as read</button>`}</div></div>`).join(''):'<div class="small muted" style="padding:12px">No notifications.</div>';
- w.innerHTML=`<button type="button" class="btn sm bellbtn${S.nt.ringing?' ring':''}" data-act="bell" aria-label="Notifications${S.nt.unread?', '+S.nt.unread+' unread':''}" aria-expanded="${S.nt.open}">&#128276;${S.nt.unread?`<span class="badge">${S.nt.unread}</span>`:''}</button>${S.nt.open?`<div class="ntpanel" role="dialog" aria-label="Notifications"><div class="nthead"><b>Notifications</b>${S.nt.unread?'<button type="button" class="btn sm" data-act="ntall">Mark all read</button>':''}</div>${list}</div>`:''}`}
+ w.innerHTML=`<button type="button" class="btn sm bellbtn iconbtn${S.nt.ringing?' ring':''}" data-act="bell" aria-label="Notifications${S.nt.unread?', '+S.nt.unread+' unread':''}" aria-expanded="${S.nt.open}"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${S.nt.unread?`<span class="badge">${S.nt.unread}</span>`:''}</button>${S.nt.open?`<div class="ntpanel" role="dialog" aria-label="Notifications"><div class="nthead"><b>Notifications</b>${S.nt.unread?'<button type="button" class="btn sm" data-act="ntall">Mark all read</button>':''}</div>${list}</div>`:''}`}
 function ntAfter(){
  if(!CLOUD_ON||!S.user)return;
  ntPaint();
@@ -904,3 +905,5 @@ function landAfter(){const els=document.querySelectorAll('.landing .rv');if(!els
  els.forEach(e=>_lio.observe(e))}
 function landProg(){const i=document.querySelector('.sprog i');if(!i)return;const d=document.documentElement,m=d.scrollHeight-innerHeight;i.style.width=(m>0?Math.min(100,100*scrollY/m):0)+'%'}
 addEventListener('scroll',landProg,{passive:true});addEventListener('resize',landProg);
+
+try{if(!document.fullscreenEnabled)document.documentElement.classList.add('nofs')}catch(e){}

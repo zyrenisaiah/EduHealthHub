@@ -18,12 +18,15 @@
   var brand='<div class="nbrand" role="button" tabindex="0" data-act="nav" data-v="about" title="Home: About EduHealthHub" aria-label="EduHealthHub, Home (About us)"><span class="nlogo">'+(logo?'<img src="'+esc(logo.getAttribute('src'))+'" alt="">':'')+'</span><span class="nbt">EduHealthHub</span></div>';
   var first=n.querySelector('button[data-act="nav"][data-v="students"]')||n.querySelector('button[data-act="nav"][data-v="dash"]');
   var search=first?'<button type="button" class="nsearch" data-act="nav" data-v="'+first.getAttribute('data-v')+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><span>Search learners</span></button>':'';
-  n.insertAdjacentHTML('afterbegin',brand+search);
+  n.insertAdjacentHTML('afterbegin',brand);
   var last='';n.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('nbrand')){e.preventDefault();e.target.click()}});n.querySelectorAll('button[data-act="nav"][data-v]').forEach(function(b){if(b.classList.contains('nsearch'))return;var g=GRP[b.getAttribute('data-v')]||'Workspace';if(g!==last){b.insertAdjacentHTML('beforebegin','<div class="ngrp">'+g+'</div>');last=g}});
   var nm=n.querySelector('.navmode');
   var wn=who?(who.querySelector('b')||{}).textContent:'',wr=who?(who.querySelector('span')||{}).textContent:'';
-  n.insertAdjacentHTML('beforeend','<div class="nuser">'+(av?'<img src="'+esc(av.getAttribute('src'))+'" alt="">':'')+'<div class="nut"><b>'+esc(wn)+'</b><span>'+esc(wr)+'</span></div><button type="button" class="nout" data-act="logout" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9"/></svg></button></div>');
-  if(nm)n.insertBefore(nm,n.querySelector('.nuser'));
+  var ma=n.querySelector('button[data-act="nav"][data-v="account"]');
+  if(ma){var ni=ma.querySelector('.ni'),nl=ma.querySelector('.nl');
+   if(av&&ni){ni.outerHTML='<img class="nav-av" src="'+esc(av.getAttribute('src'))+'" alt="">'}
+   if(nl&&wn)nl.setAttribute('data-sub',wn+(wr?' \u00b7 '+wr.split(' \u00b7')[0]:''));}
+  if(nm)n.appendChild(nm);
  }
  function crumbs(){var tb=document.querySelector('.topbar'),n=document.querySelector('.nav');if(!tb||!n)return;var a=n.querySelector('[aria-current="page"] .nl'),t=a?a.textContent:'';
   var c=tb.querySelector('.crumbs');if(!c){c=document.createElement('div');c.className='crumbs';tb.insertBefore(c,tb.firstChild)}

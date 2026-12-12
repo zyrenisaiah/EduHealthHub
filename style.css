@@ -1304,3 +1304,38 @@ tr.grp td{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
 .stage .lp-link.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .stage .login .intro .lead,.stage .login .intro .eyebrow,.stage .login .intro .scrollcue{color:#2f4a3c;text-shadow:0 1px 0 rgba(255,255,255,.7)}
 .stage .login .intro .tag{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ===== One clean palette (light): fresh white surfaces, one green, one dark ink ===== */
+:root:not([data-theme=dark]){
+ --bg:#f2f6f3;--surface:#ffffff;--surface2:#eaf1ec;--ink:#13211a;--muted:#5a6a61;--line:#e1e8e3;--line-strong:#c9d6cd;
+ --accent:#1f7a4d;--accent2:#2f9a65;--accent-soft:#e0f2e8;--wash:#e4f1e8}
+:root:not([data-theme=dark]) .btn.primary,:root:not([data-theme=dark]) .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+:root:not([data-theme=dark]) .btn.primary:hover{background:#186640}
+:root:not([data-theme=dark]) .stage .login-card .btn.primary{background:var(--accent);border-color:var(--accent)}
+:root:not([data-theme=dark]) .nav button[aria-current="page"]{background:var(--accent)!important;color:#fff!important;box-shadow:0 8px 18px rgba(31,122,77,.30)!important}
+:root:not([data-theme=dark]) .nav::before{background:var(--accent)!important}
+:root:not([data-theme=dark]) .nav .nbrand .nbt{color:var(--ink)}
+:root:not([data-theme=dark]) .nav .ngrp{color:#7b8b82}
+
+/* ===== Top bar: only icons (text size, full screen, bell, help, log out); profile lives in My account ===== */
+.topbar>.role-ic,.topbar>.who,.nav .nsearch,.nav .nuser{display:none!important}
+.tbacts{display:flex;align-items:center;gap:8px}
+.tbacts .btn,.tbacts .bellbtn{width:40px;min-width:40px;height:40px;min-height:40px;padding:0!important;border-radius:50%;display:inline-grid;place-items:center;font-size:0;line-height:0;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(20,60,45,.07);color:var(--ink);position:relative}
+.tbacts .btn:hover{border-color:var(--accent2);background:var(--accent-soft)}
+.tbacts .tszbtn{font-size:15px;font-weight:700;line-height:1;display:inline-flex;align-items:baseline;justify-content:center}.tbacts .tszbtn small{font-size:10px}
+.tbacts .helpbtn::before{content:"?";font-size:17px;font-weight:700;line-height:1}
+.tbacts .logoutbtn::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='m16 17 5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat}
+.tbacts .fsbtn svg{display:block}.tbacts .fsbtn .i-exit{display:none}
+html:fullscreen .tbacts .fsbtn .i-enter{display:none}html:fullscreen .tbacts .fsbtn .i-exit{display:block}
+html.nofs .tbacts .fsbtn{display:none}
+.bellwrap{display:inline-flex}
+.bellbtn svg{display:block}
+.bellbtn .badge{position:absolute;top:-4px;right:-4px;margin:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--bad,#c0392b);color:#fff;font-size:11px;font-weight:700;line-height:18px;display:block;border:2px solid var(--surface)}
+.tbacts #syncstat{display:none}
+/* My account row carries the profile */
+.nav .nav-av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 28px;box-shadow:0 0 0 2px var(--surface),0 2px 6px rgba(20,60,45,.2)}
+.nav .nl[data-sub]{display:flex;flex-direction:column;line-height:1.2}
+.nav .nl[data-sub]::after{content:attr(data-sub);font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.nav button[aria-current="page"] .nl[data-sub]::after{color:rgba(255,255,255,.8)}
+html[data-nav=rail] .nav .nl[data-sub]::after,html[data-nav=dock] .nav .nl[data-sub]::after{display:none}
+@media (max-width:860px){.nav .nl[data-sub]::after{display:none}.nav .nav-av{width:26px;height:26px;flex-basis:26px}}
