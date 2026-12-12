@@ -1379,3 +1379,11 @@ html[data-theme=dark]{background:#09090a}
 .shell .topbar .toplinks{display:flex;align-items:center;gap:8px;margin:0}
 .shell .topbar .toplinks .btn,.shell .topbar .toplinks .tl{height:36px;min-height:36px;display:inline-flex;align-items:center;padding:0 14px}
 .tbacts .tszbtn{align-items:center!important;padding-top:0!important;gap:0}.tbacts .tszbtn small{transform:translateY(1px)}
+
+/* Notification panel: its buttons must stay real labelled buttons (not the round icon buttons of the top bar) */
+.tbacts .ntpanel .btn,.topbar .ntpanel .btn{width:auto;min-width:0;height:auto;min-height:36px;padding:7px 16px!important;border-radius:999px;display:inline-flex!important;align-items:center;justify-content:center;font-size:13px!important;font-weight:600;line-height:1.2!important;box-shadow:none;white-space:nowrap}
+.ntpanel .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.ntpanel .btn:not(.primary){background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.ntpanel .trow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ntpanel .nthead{padding:12px 14px}
+.ntpanel .nthead .btn{min-height:32px;padding:5px 12px!important}
