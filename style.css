@@ -1399,3 +1399,14 @@ html[data-theme=dark]{background:#09090a}
 .mq-card .mq-num{font-size:clamp(40px,5vw,72px);color:#fff}
 .mq-ringbox .mq-num{font-size:clamp(24px,2.6vw,36px);color:var(--ink)}
 @media (max-width:700px){.mq-num{font-size:clamp(26px,7.5vw,34px)}.mq-card .mq-num{font-size:clamp(40px,13vw,60px)}}
+
+/* Dock layout: the bottom bar is the limit of the scrolling area (no big empty space under the footer) */
+html[data-nav=dock] body{padding-bottom:0!important}
+html[data-nav=dock] .shell{padding-bottom:0!important;min-height:0}
+html[data-nav=dock] .layout{padding-bottom:0}
+html[data-nav=dock] .layout::after{content:'';position:fixed;left:0;right:0;bottom:0;height:92px;background:var(--bg);z-index:30;pointer-events:none}
+html[data-nav=dock] main{padding-bottom:0}
+html[data-nav=dock] footer,html[data-nav=dock] .appfoot{margin-bottom:104px}
+
+/* Top bar: solid enough that scrolled content never shows through the text */
+.shell .topbar{background:var(--surface)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
