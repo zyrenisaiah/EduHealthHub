@@ -1,0 +1,64 @@
+# Illness tracker (phase 1 of "work boards + illness tracking")
+
+Date: 2026-12-14. Status: draft for approval. Repo: EduHealthHub (vanilla JS, Supabase via token RPCs).
+
+## Intent and why
+The clinic wants to see which illness is going around, in which section, per grade level and for the whole school, so it can act early (reminders, follow-ups, notices to advisers). Today the app has no record of sickness: each learner has an unused `visits` list and the existing "visit" screens are dental only. So the first job is a simple way to **report a sick learner**, and the second is **charts** built from confirmed reports.
+
+This is phase 1. Phase 2 (separate design later) is the Monday.com-style work board for clinic tasks and clinic-to-teacher assignments; an outbreak flag will then create a board item.
+
+## Goals
+- Teachers report a sick learner in their own section; clinic staff can report for any section.
+- Clinic (Doctor, Nurse) confirms or dismisses each report. Only confirmed reports are counted.
+- A report shows only: learner name, section, illness group, date (plus optional short note and what happened: stayed in clinic / sent home / back in class).
+- Charts: overall school, per grade level (11, 12), per section; by illness and over time.
+- Outbreak flag: a section is flagged when 3 or more confirmed reports of the same illness fall within 7 days (threshold adjustable by the Doctor).
+- Works on desktop and phones, light and dark, in the existing visual style.
+
+## Non-goals
+Diagnosis or treatment records; parent or learner notifications; a learner-facing view; automations; file attachments; exporting/printing (later); the work board (phase 2).
+
+## Anti-goals (failure even if it "works")
+- A name visible to a role that should not see it, including through charts, notifications, the audit log or error logs.
+- Unconfirmed reports changing the counts.
+- Free-text diagnoses replacing the fixed illness list.
+
+## Who sees what (my call, to be confirmed)
+| Role | Report | Names | Confirm/dismiss | Charts (counts) |
+|---|---|---|---|---|
+| Doctor, Nurse | any section | all | yes | all sections |
+| Teacher | own section only (their advisory) | own section only | no | all sections, counts only |
+| Dentist | no | no | no | all sections, counts only |
+
+Counts are school-wide for every signed-in staff role; names never appear in a chart.
+
+## Illness groups (fixed list, my call)
+Flu-like illness, Fever, Cough/cold, Sore throat, Stomach illness (vomiting/diarrhea), Skin infection/rash, Rash with fever (measles/chickenpox-like), Eye infection (sore eyes), Dengue-like illness, Other (clinic must name it when confirming). Labels describe reported symptoms; they are not diagnoses.
+
+## Approaches considered
+1. **Illness tracker first, then boards (chosen by the user).** Smallest useful slice, lowest risk, and the board reuses it.
+2. One combined "Work & Health" build: more complete, but a large single build.
+3. Boards first, then tracker: closest to Monday.com but the new-value charts come last.
+
+## How it fits the existing app (findings)
+- All data goes through token-checked RPC functions; every table has RLS on. New table + RPCs follow that pattern (see `announcements`, `clinic_events`, `notifications`, `audit_log`).
+- `accounts.adv` holds a teacher's advisory section; sections have grade, strand and number (`SECTIONS`, `secLabel`).
+- Student names live in `students.data` (JSON). The report stores the learner id and section; the RPC adds the name on the server only for roles allowed to see it.
+- The page CSP is strict (`script-src 'self'`), so charts are hand-drawn SVG, no library.
+- Cloud sync exists for students/stock/notes; reports are read live through RPCs and the existing realtime refresh, not through the student sync.
+
+## Design
+**Data (new, additive):** `illness_reports`: id, learner_id, section_id, grade, illness (checked list), note (max 300), onset_date, reported_by, reported_role, reported_at, status (pending | confirmed | dismissed), decided_by, decided_at, disposition (clinic | sent_home | back_in_class, optional), rev. RLS on; no direct table access.
+**RPCs (security definer, token-checked):** `app_add_illness_report`, `app_decide_illness_report` (Doctor/Nurse), `app_list_illness_reports` (names only where allowed), `app_illness_stats` (counts only, confirmed only, date range), `app_illness_settings` get/set (threshold and window; Doctor sets).
+**Audit and notifications:** add and decide write to `audit_log`. New pending report and new outbreak flag create `notifications` for Doctor/Nurse. Notification text contains section and illness, never a name.
+**UI:** new sidebar item "Illness tracker" (Records group), phone tab included. Page: period filter (7 days, 30 days, this term, custom) and scope (Overall / Grade 11 / Grade 12); tiles (confirmed cases, top illness, flagged sections); bar chart by illness; line chart by day; per-grade stacked bars; section-by-illness table with flagged rows highlighted; clinic "Reports to review" queue (Confirm / Dismiss); "Report sickness" form (learner search limited by role). Empty states explain how to report.
+**Privacy:** add a short paragraph to the Privacy page (what is recorded, who sees names, retention per school year). The school must confirm consent covers this.
+
+## Testing
+RPC permission tests in SQL for each role (own section, other section, counts, names); a unit check that unconfirmed reports never count; Playwright screenshots at 1500, 1000 and 390 px in light and dark; a check that no name appears in any chart, notification or audit entry.
+
+## Left to the builder
+Exact chart styling, colours per illness, form copy, section ordering, migration naming, and whether to test the migration on a Supabase branch (it costs) or apply the additive migration directly after approval.
+
+## Needs the user's go-ahead before it happens
+Applying the migration to the live Supabase project (new table and functions only; nothing existing is changed) and any push to the live repo.
