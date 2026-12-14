@@ -1,5 +1,8 @@
 # Illness tracker (phase 1 of "work boards + illness tracking")
 
+> **REVISION 2026-12-15 (user decision): no learner names in version 1.** A report records the section, illness, date and an optional short note only. No learner name or id is stored or shown anywhere until the school confirms consent. Everything below that mentions names describes a later step that stays switched off. Where this note and the text below disagree, this note wins.
+
+
 Date: 2026-12-14. Status: draft for approval. Repo: EduHealthHub (vanilla JS, Supabase via token RPCs).
 
 ## Intent and why
@@ -73,3 +76,11 @@ Applying the migration to the live Supabase project (new table and functions onl
 
 ## Still the user's to decide
 Whether the live release waits until the school has confirmed that its health-records consent covers sickness reports (see "Who sees what" and Privacy). If it waits, the feature is built and tested but not pushed or migrated until then.
+
+## Revision 2026-12-15: version 1 has no names
+- A report = one case: section, grade (from the section), illness, other_label if Other, onset date, optional note (max 300, with a hint not to type a name), disposition (optional), who reported and when, status.
+- `learner_id` is not created in version 1; the report form has no learner search. The "Reports to review" queue shows section, illness, date and reporter.
+- Counts and charts work exactly as designed. Teachers can report for their own section only and see the status of the reports they filed; the clinic sees all reports.
+- Names are a later, separate step, added only after the user confirms the school's consent: it adds a nullable `learner_id` column, the search field and the role rules in the table above, behind an off-by-default setting.
+- The release no longer needs to wait for consent, because no names are collected. The live migration and any push still need the user's go-ahead.
+- Notes: the form warns "Do not type names or health details here"; the clinic can edit or delete a note.
