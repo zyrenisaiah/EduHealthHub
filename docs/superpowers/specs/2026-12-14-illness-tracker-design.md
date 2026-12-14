@@ -48,10 +48,10 @@ Flu-like illness, Fever, Cough/cold, Sore throat, Stomach illness (vomiting/diar
 - Cloud sync exists for students/stock/notes; reports are read live through RPCs and the existing realtime refresh, not through the student sync.
 
 ## Design
-**Data (new, additive):** `illness_reports`: id, learner_id, section_id, grade, illness (checked list), note (max 300), onset_date, reported_by, reported_role, reported_at, status (pending | confirmed | dismissed), decided_by, decided_at, disposition (clinic | sent_home | back_in_class, optional), rev. RLS on; no direct table access.
+**Data (new, additive):** `illness_reports`: id, learner_id, section_id, grade, illness (checked list), note (max 300), onset_date, reported_by, reported_role, reported_at, status (pending | confirmed | dismissed), decided_by, decided_at, disposition (clinic | sent_home | back_in_class, optional), other_label (max 40, required when illness is Other), rev. RLS on; no direct table access.
 **RPCs (security definer, token-checked):** `app_add_illness_report`, `app_decide_illness_report` (Doctor/Nurse), `app_list_illness_reports` (names only where allowed), `app_illness_stats` (counts only, confirmed only, date range), `app_illness_settings` get/set (threshold and window; Doctor sets).
 **Audit and notifications:** add and decide write to `audit_log`. New pending report and new outbreak flag create `notifications` for Doctor/Nurse. Notification text contains section and illness, never a name.
-**UI:** new sidebar item "Illness tracker" (Records group), phone tab included. Page: period filter (7 days, 30 days, this term, custom) and scope (Overall / Grade 11 / Grade 12); tiles (confirmed cases, top illness, flagged sections); bar chart by illness; line chart by day; per-grade stacked bars; section-by-illness table with flagged rows highlighted; clinic "Reports to review" queue (Confirm / Dismiss); "Report sickness" form (learner search limited by role). Empty states explain how to report.
+**UI:** new sidebar item "Illness tracker" (Records group), phone tab included. Page: period filter (7 days, 30 days, this school year, custom) and scope (Overall / Grade 11 / Grade 12); tiles (confirmed cases, top illness, flagged sections); bar chart by illness; line chart by day; per-grade stacked bars; section-by-illness table with flagged rows highlighted; clinic "Reports to review" queue (Confirm / Dismiss); "Report sickness" form (learner search limited by role). Empty states explain how to report.
 **Privacy:** add a short paragraph to the Privacy page (what is recorded, who sees names, retention per school year). The school must confirm consent covers this.
 
 ## Testing
@@ -62,3 +62,14 @@ Exact chart styling, colours per illness, form copy, section ordering, migration
 
 ## Needs the user's go-ahead before it happens
 Applying the migration to the live Supabase project (new table and functions only; nothing existing is changed) and any push to the live repo.
+
+## Calls made after the builder review (my calls, marked so they can be checked)
+1. **Dates:** charts, the period filter and the outbreak window use `onset_date` (when the learner got sick), counted from confirmed reports only. Onset may be backdated at most 14 days. A flag can therefore appear when a late confirmation completes a 3-in-7-days window; the "new outbreak" notification fires at that moment.
+2. **Retention:** version 1 only states it in the Privacy paragraph ("kept until the Doctor deletes them; review once per school year"). No automatic purge. A Doctor-only "delete reports older than one school year" action is a later step.
+3. **"This term" is removed** because the app has no term dates. The filter offers 7 days, 30 days, this school year (June to March) and a custom range.
+4. **What a teacher sees:** names and status of pending and confirmed reports in their own section, and the status of reports they filed themselves. Dismissed reports from other staff are hidden from teachers.
+5. **"Other":** one extra field `other_label`; all Other cases count as one "Other" bucket in charts.
+6. **Edge cases:** a teacher with no advisory section cannot report; other roles are denied; duplicate reports for the same learner and day are allowed but the clinic can dismiss them.
+
+## Still the user's to decide
+Whether the live release waits until the school has confirmed that its health-records consent covers sickness reports (see "Who sees what" and Privacy). If it waits, the feature is built and tested but not pushed or migrated until then.
