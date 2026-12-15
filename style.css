@@ -1410,3 +1410,23 @@ html[data-nav=dock] footer,html[data-nav=dock] .appfoot{margin-bottom:104px}
 
 /* Top bar: solid enough that scrolled content never shows through the text */
 .shell .topbar{background:var(--surface)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Supply stock + table controls: compact, fit the column, keep the floating top bar from letting content peek above it */
+.tw .inp,.tw select.inp{min-height:32px;padding:4px 8px;border-radius:8px;font-size:13px}
+.tw td,.tw th{padding-block:7px}
+.tw .btn.sm{min-height:30px;padding:4px 10px}
+.tw .who-cell{gap:4px;flex-wrap:nowrap}
+.tw td[style*="min-width:190px"]{min-width:150px!important}
+.tw td[style*="min-width:110px"]{min-width:90px!important}
+.tw td[style*="min-width:90px"]{min-width:70px!important}
+.tw td[style*="min-width:140px"]{min-width:128px!important}
+@media (min-width:861px){
+ html .shell .topbar,html[data-nav=dock] .shell .topbar{top:0}
+}
+.tw input[type=number].inp[style*="width:70px"]{width:56px!important;padding-inline:6px}
+.tw td[style*="min-width:190px"]{min-width:150px!important}
+.tw td[style*="min-width:110px"]{min-width:96px!important}
+.tw td[style*="min-width:90px"]{min-width:76px!important}
+.tw td[style*="min-width:140px"]{min-width:118px!important}
+.tw input[type=date].inp{padding-inline:6px}
+.tw td,.tw th{padding-inline:7px}
